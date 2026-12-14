@@ -1,9 +1,700 @@
 <!DOCTYPE html>
 <html lang="zh"><head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=gift.html">
-<title>正在上菜…</title>
-</head><body style="font-family:sans-serif;text-align:center;padding-top:60px">
-正在上菜……<br><br>
-<a href="gift.html">没跳转的话点这里</a>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你点的菜:圣诞送礼</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", sans-serif; background:#f5f6f8; margin:0; padding:16px; color:#222 }
+  h1 { font-size:20px; margin:0 0 4px }
+  .sub { color:#888; font-size:13px; margin-bottom:16px; line-height:1.6 }
+  .insights { background:#fff8e6; border:1px solid #f0dfa0; border-radius:10px; padding:14px 16px; margin-bottom:20px }
+  .insights h2 { font-size:15px; margin:0 0 8px }
+  .insights li { font-size:14px; margin:7px 0; line-height:1.55 }
+  .xmas { color:#c0392b; font-weight:600 }
+  h2.sec { font-size:17px; margin:24px 0 4px }
+  .secsub { color:#999; font-size:12px; margin-bottom:10px }
+  .tier1h { color:#c0392b }
+  .tier2h { color:#d35400 }
+  .tier3h { color:#7f8c8d }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:10px }
+  .card { background:#fff; border-radius:10px; padding:12px; box-shadow:0 1px 3px rgba(0,0,0,.08); position:relative }
+  .cardrank { position:absolute; top:8px; right:12px; color:#ddd; font-size:20px; font-weight:700 }
+  .ctier { font-size:11px; color:#aaa; font-weight:400 }
+  .cardinfo { font-size:13px; line-height:1.7; margin-top:8px }
+  .playbtn { background:#fe2c55; color:#fff; border-radius:8px; padding:8px 12px; font-size:12px; text-decoration:none; display:inline-block; line-height:1.3 }
+  .playbtn.big { padding:10px 20px; font-size:14px }
+  table { width:100%; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; font-size:13px; margin-bottom:6px }
+  th { background:#2c3e50; color:#fff; padding:8px 6px; text-align:left; font-weight:500; white-space:nowrap }
+  td { padding:8px 6px; border-bottom:1px solid #f0f0f0; vertical-align:top }
+  .covercell img { width:52px; border-radius:6px; display:block }
+  .acc { font-weight:600 }
+  .fans { color:#999; font-size:11px }
+  .ministats { color:#888; font-size:11px; margin-top:2px }
+  .num { white-space:nowrap }
+  .hot { color:#e74c3c; font-weight:600 }
+  .tag { display:inline-block; font-size:11px; padding:1px 6px; border-radius:4px; margin:1px 2px 1px 0 }
+  .tag.evergreen { background:#fff3cd; color:#856404 } .tag.organic { background:#d4edda; color:#155724; font-weight:700 } .tag.sprout { background:#e8f8f0; color:#0d8a5f; font-weight:600 }
+  .tag.small { background:#e8f5e9; color:#2e7d32 }
+  .tag.big { background:#fdecea; color:#c0392b }
+  .tag.ai { background:#e3f2fd; color:#1565c0 }
+  .tag.xmas { background:#c0392b; color:#fff }
+  .tag.es { background:#fdf2e9; color:#d35400 }
+  .tag.matrix { background:#f3e5f5; color:#7b1fa2 }
+  .sproutrow { background:#f7fffb }
+  .desccell { min-width:230px; max-width:360px }
+  .cn { font-size:13px; line-height:1.45; color:#222; font-weight:500 }
+  .en { font-size:11px; color:#999; line-height:1.4; margin-top:3px }
+  .pt { font-size:11px; color:#b78900; margin-top:3px }
+  .note { background:#fafbfc; min-width:70px; border-left:1px dashed #e0e0e0 }
+  .notecols { color:#aaa; font-size:11px }
+  .pcards { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:10px }
+  .pcard { background:#fff; border-radius:10px; padding:12px; box-shadow:0 1px 3px rgba(0,0,0,.08) }
+  .ptitle { font-size:13px; font-weight:600; line-height:1.4; margin-bottom:6px }
+  .pstats { font-size:12px; color:#666; line-height:1.6 }
+  .pvideos { margin-top:8px; border-top:1px dashed #eee; padding-top:6px }
+  .vlink { display:block; font-size:12px; color:#fe2c55; text-decoration:none; margin:3px 0 }
+  .nolink { font-size:11px; color:#bbb }
+  .pending { background:#f0f4f8; border:1px dashed #b0c4d8; border-radius:10px; padding:14px 16px; color:#667; font-size:13px; margin:8px 0 16px }
+  .more { color:#aaa; font-size:12px; padding:4px 2px }
+  .stars { font-size:12px; margin-bottom:3px }
+  .why { color:#0d8a5f; font-size:11px; margin-left:5px; font-weight:500 }
+  .tag.ad { background:#fff3e0; color:#e65100 }
+  .tag.garble { background:#f5f5f5; color:#999 }
+  .nav { position:sticky; top:0; z-index:99; background:#1a1a2e; margin:-16px -16px 14px; padding:10px 16px; display:flex; gap:18px; align-items:center }
+  .navcur { color:#fff; font-size:14px; font-weight:600 }
+  .navlink { color:#8899aa; font-size:14px; text-decoration:none }
+  .navlink:hover { color:#fff }
+  .fbcell { min-width:86px }
+  .fb { display:block; width:100%; margin:2px 0; padding:3px 6px; font-size:11px; border:1px solid #ddd; border-radius:5px; background:#fafafa; cursor:pointer; color:#888; text-align:left }
+  .fb:hover { border-color:#fe2c55; color:#fe2c55 }
+  .fb.on-good { background:#e8f8f0; border-color:#0d8a5f; color:#0d8a5f; font-weight:600 }
+  .fb.on-wrong { background:#fdecea; border-color:#c0392b; color:#c0392b; font-weight:600 }
+  #fbcounter { position:fixed; right:16px; bottom:16px; background:#1a1a2e; color:#fff; padding:8px 14px; border-radius:20px; font-size:12px; box-shadow:0 2px 8px rgba(0,0,0,.2); z-index:100 }
+  .chips { margin:6px 0 10px; line-height:2.4 }
+  .chip { display:inline-block; background:#fff; border:1px solid #ddd; border-radius:16px; padding:3px 12px; font-size:13px; margin:2px 4px 2px 0; cursor:pointer; color:#555 }
+  .chip b { color:#fe2c55 }
+  .chip:hover { border-color:#fe2c55 }
+  .chip.active { background:#fe2c55; color:#fff; border-color:#fe2c55 }
+  .chip.active b { color:#fff }
+  .chipall { background:#1a1a2e; color:#fff; border-color:#1a1a2e }
+  tr.filtered-out { display:none }
+  .tag.season { background:#c0392b; color:#fff }
+  .tag.cult { background:#e8daef; color:#6c3483 }
+  .tag.ht { background:#eef4ff; color:#3556a8 }
+  .trtoggle { font-size:11px; color:#3556a8; cursor:pointer; text-decoration:underline; margin-top:3px; display:inline-block }
+  .trfull { display:none; font-size:11.5px; color:#666; line-height:1.6; margin-top:5px; padding:8px 10px; background:#f8f9fb; border-radius:6px; border-left:3px solid #3556a8; white-space:pre-wrap }
+  .trfull.open { display:block }
+  .trcn { font-size:12.5px; color:#222; line-height:1.65; font-weight:500; margin-bottom:8px }
+  .tren { font-size:11px; color:#999; line-height:1.5; border-top:1px dashed #ddd; padding-top:6px }
+  .legend { background:#eef4ff; border-radius:8px; padding:8px 12px; font-size:12px; color:#556; margin-bottom:14px; line-height:1.7 }
+
+h2.sec { font-size:16px; margin:18px 0 8px; color:#c0392b }
+.num { font-size:12px; color:#555; text-align:center; vertical-align:top; padding-top:10px }
+.acc { font-size:12px; vertical-align:top; padding-top:10px }
+.patsep { background:#f0e6e4 !important; padding:0 !important }
+.patname { background:#c0392b; color:#fff; font-size:15px; font-weight:600; padding:8px 12px }
+.patintro { font-size:12.5px; line-height:1.7; color:#555; padding:8px 12px }
+@media (max-width:700px) {
+  body { padding:8px }
+  table { display:block; overflow-x:auto; white-space:nowrap }
+  td, th { padding:6px 4px; font-size:12px }
+  .desccell { white-space:normal; min-width:200px }
+}
+</style></head><body>
+<div class="nav"><a class="navlink" href="index.html">📋 每日扫描</a><span class="navcur">🎁 你点的菜:圣诞送礼</span></div>
+<h1>🎁 你点的菜:圣诞送礼</h1>
+<div class="sub">近7天在涨 · 逐条人工审查 · 全部20万播放以上 · 2026-12-14 · 28条</div>
+<div class="insights"><b>📌 先吃总结</b><br>
+1. 「真正想要、真的会用」这句开头全网至少7个号在抄——被验证过、还没烂大街,学它正是时候。<br>
+2. 你本行的灯已经有人用送礼角度打爆了(工作灯/手电),同行把路趟好了——看最后的"特别加餐"。<br>
+3. 🏆=没花钱投流,纯靠内容爆的,最干净的老师。"抄得动"=达人粉丝不到5万,手法你学得会。
+</div>
+<table>
+<tr><th>封面</th><th></th><th>达人</th><th>开头翻译+怎么拍的</th><th>总播放</th><th>时涨</th><th>发布时间</th></tr>
+<tr><td colspan="7" class="patsep">
+<div class="patname">模板一:「真正想要、真的会用」公式</div>
+<div class="patintro">开头一句话立誓:这个礼物不是摆设,是对方真正想要、天天会用的。全网约7个号在抄同一句话——正在扩散,学它正是时候。</div>
+</td></tr>
+<tr>
+ <td class="covercell"><img src="covers_order/7716506431389830414.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@hqucqun021/video/7716506431389830414" target="_blank">▶ 播放</a></td>
+ <td class="acc">hqucqun021<br><span style="color:#999;font-size:11px">粉4K</span></td>
+ <td class="desccell">
+   <div class="cn">这是当爹的真正想要、并且真的会用的圣诞礼物——我给我爸买了一个,他爱死了</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-07发布 · 投流 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 开口先立誓'真的会用',再拿普通手电的痛点(总要找角度)对比,衬出产品的好</div>
+   <a class="trtoggle" data-vid="7716506431389830414" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7716506431389830414" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 this is the kind of Christmas gift dads actually want and will use I got one for my dad and he absolutely loves it it's a bendable LED work light once you see it you'll understand how handy it is with a regular flashlight you're always trying to find the right angle or prop it up somewhere and even then you still might not be able to see what you're working on with this light bends into whatever shape you need and brightens the whole work area it's great for working on cars under sinks behind appliances or anywhere that's hard to see it's rechargeable really bright and the kind of gift that'll actually get used a lot so if you're still wondering what to get your dad for Christmas I think you found the answer I'll leave the link below</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">这是当爹的真正想要、并且真的会用的圣诞礼物。我给我爸买了一个,他爱死了。这是个可弯折LED工作灯——你一看就明白它多好用:用普通手电,你总得找角度、找地方架着,就算架好了,也可能还是看不清在修的零件。而这灯能弯成你需要的任何形状,把整个工作区照亮。修车时、水槽下、家电后面,任何难看清的地方都好使。充电式、超亮,是真正会被天天用的礼物。还在愁给老爸买啥的,答案就在这了。链接我放下面。</div>
+   </div>
+   <div style="color:#0d8a5f;font-size:12px">💡 卖的是灯!可弯折工作灯——你的本行,重点看</div>
+   <div class="pt">🛒 【Christmas Gift】SEESE | 30&amp;quot; Portable Bendable...</div>
+ </td>
+ <td class="num">1.1M</td>
+ <td class="num">35K</td>
+ <td class="num" style="white-space:nowrap">12-07<br><span style="font-size:11px">投流 · 抄得动</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7717249618924326174.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@qyvxh8/video/7717249618924326174" target="_blank">▶ 播放</a></td>
+ <td class="acc">qyvxh8<br><span style="color:#999;font-size:11px">粉3K</span></td>
+ <td class="desccell">
+   <div class="cn">这是孩子真正想要、真的会玩的圣诞礼物——LED画板,去年很快就卖断货</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-09发布 · 投流 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 同一句话照搬,后面接'去年断货'制造紧张感</div>
+   <a class="trtoggle" data-vid="7717249618924326174" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7717249618924326174" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 this is a Christmas gift kids actually want and will use I got these for my kids they're obsessed with them these are the LED drawing boards they sold out so fast last year so I made sure to grab extra early you can grab several of them each stroke gives off bright colorful light and at night it looks just like magic my kid plays with it for hours never asking for my iPad anymore it builds patience and focus lets him unleash creativity and imagination even boosts pen control his handwriting is getting better after drawing it's still a nice little night light when they're done simply wipe it clean and start again totally reusable they even got them on sale right now these are the hottest Christmas gifts last year and they're already selling like crazy so if you wanna grab a set while they're on sale you gotta grab them before they sell out again</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">这是孩子真正想要、真的会玩的圣诞礼物。我给我家娃买了,他们着迷得不行。这是LED画板,去年很快就卖断货,所以我今年早早就多囤了几套。每一笔都画出亮晶晶的彩色光,晚上看就像魔法。我家娃一玩几小时,再也不惦记我的iPad了。它培养耐心和专注,让孩子释放创造力和想象力,甚至练控笔——他的字都在变好。画完还是个好看的小夜灯。湿布一擦就干净,可以反复用。现在还在打折。这是去年最火的圣诞礼物,现在已经卖疯了——想趁打折入手就得快,别又等断货。</div>
+   </div>
+   <div style="color:#0d8a5f;font-size:12px">💡 同一拍法3个号在抄,几乎一字不差</div>
+   <div class="pt">🛒 GOMYMO LED Drawing Board for Kids - LED Light Ente...</div>
+ </td>
+ <td class="num">424K</td>
+ <td class="num">9K</td>
+ <td class="num" style="white-space:nowrap">12-09<br><span style="font-size:11px">投流 · 抄得动</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7713174014016883998.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@fxq841/video/7713174014016883998" target="_blank">▶ 播放</a></td>
+ <td class="acc">fxq841<br><span style="color:#999;font-size:11px">粉8K</span></td>
+ <td class="desccell">
+   <div class="cn">这是每个孩子真正想要、真的会玩的圣诞礼物——扔出去它自己飞回来</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅11-28发布 · 🏆自然流量 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 公式句+立刻演示'飞回来'的奇观画面</div>
+   <a class="trtoggle" data-vid="7713174014016883998" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7713174014016883998" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 This is the Christmas gift every kid will actually want and play with because you just toss it out and it flies right back into your hand. TikTok has already started rolling out Black Friday deals, so now is the best time to grab one. Honestly, every family needs this. So your kids finally put down their screens and get active. It has a safe enclosed mesh cage, hovers right over your palm and glows like a mini UFO in the dark. It charges in just 20 minutes and they even offer multi pack bundles at a much cheaper price. You can grab a bundle so all the kids in your house can play together and check off multiple Christmas gifts in one order. If you still see the orange shopping cart below, grab yours now before they sell out.</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">这是每个孩子真正想要、真的会玩的圣诞礼物——你把它扔出去,它会自己飞回你手里。TikTok已经开始黑五大促,现在正是入手的好时候。说真的,每家都需要一个:让孩子终于放下屏幕、动起来。它有安全的全包围网罩,悬在你手掌上方,黑暗里像个小飞碟一样发光。充电只要20分钟,还有便宜得多的多件装——买一套,家里几个娃能一起玩,一单搞定好几份圣诞礼物。要是你还能看见下面的小黄车,趁没断货赶紧的。</div>
+   </div>
+   <div style="color:#0d8a5f;font-size:12px">💡 🏆没花钱</div>
+   <div class="pt">🛒 2026 Cosmic Flying Orb Hand Controlled Boomerang H...</div>
+ </td>
+ <td class="num">1.4M</td>
+ <td class="num">6K</td>
+ <td class="num" style="white-space:nowrap">11-28<br><span style="font-size:11px">🏆自然流量 · 抄得动</span></td>
+</tr><tr><td colspan="7" class="patsep">
+<div class="patname">模板二:「难伺候的人」解法</div>
+<div class="patintro">开头先喊出全民痛点:家里有个啥都不缺/啥都不要的人,送礼愁死人。然后你的产品就是答案。人人家里都有这么一个人,共鸣极强。</div>
+</td></tr>
+<tr>
+ <td class="covercell"><img src="covers_order/7699564131925495053.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@colorful.autumm34/video/7699564131925495053" target="_blank">▶ 播放</a></td>
+ <td class="acc">colorful.autumm34<br><span style="color:#999;font-size:11px">粉10K</span></td>
+ <td class="desccell">
+   <div class="cn">我从来不知道给我爸买啥——他好像啥都有了,啥也不缺。但这个礼物,他八成没见过</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅10-23发布 · 🏆自然流量 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 先说破心事,再给解法。真诚感拉满,不像广告</div>
+   <a class="trtoggle" data-vid="7699564131925495053" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7699564131925495053" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 I never know what to buy my dad because it feels like every year he already has everything or does not want anything. But this is one of those gifts he has probably never seen and will actually use. Those old bulky flashlights are always falling over and leaving dark spots. But with this, you just stick it on and boom, the entire engine bay lights up so shadows have nowhere to hide. It delivers a powerful 3,000 lumens of brightness with a rechargeable 5,200 milliampere hours battery. Strong magnets and hooks are all built into this super practical design. And honestly, these things are going viral right now. Once the promotion ends, they're going to fly off the shelves. I'm telling you, if you still need a Christmas gift for your dad, this is it. I'll leave the link right here so get it before it sells out.</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">我从来不知道给我爸买啥——每年他好像啥都有了,啥也不要。但这个礼物他八成没见过,而且真的会去用。那些老式笨手电总是倒,照出一片暗角。而这个,你往上一吸,'啪',整个发动机舱全亮了,阴影无处可藏。3000流明的强亮度,5200毫安充电电池,强磁和挂钩全都内置,设计超实用。说真的,这东西现在正爆火,促销一结束肯定被抢空。听我的,如果你爸的圣诞礼物还没着落,就是它。链接在这,趁没卖完快下手。</div>
+   </div>
+   <div style="color:#0d8a5f;font-size:12px">💡 🏆没花钱+卖的是充电工作灯!又是灯!</div>
+   <div class="pt">🛒 TOOVI Rechargeable COB Work Light, USB-C Magnetic...</div>
+ </td>
+ <td class="num">4.1M</td>
+ <td class="num">13K</td>
+ <td class="num" style="white-space:nowrap">10-23<br><span style="font-size:11px">🏆自然流量 · 抄得动</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7716290205635857694.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@southsidesmalliez/video/7716290205635857694" target="_blank">▶ 播放</a></td>
+ <td class="acc">southsidesmalliez<br><span style="color:#999;font-size:11px">粉10K</span></td>
+ <td class="desccell">
+   <div class="cn">这个,是送给你家那个'什么都有了'的男人的礼物</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-07发布 · 投流 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 一句话锁死人群,然后演示液压升降台——'以为自己啥都有的人,其实想要这个'</div>
+   <a class="trtoggle" data-vid="7716290205635857694" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7716290205635857694" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 This right here is the gift you give the man that has everything in your life for Christmas, the vivo hydraulic lift. It's gonna help him to lift and load stuff right in the bed of his truck. Up to 330 pounds, guys, full pumps. When you do it, there you go. It goes way higher than a bed of a truck. The wheels lock and unlock so you can use this thing as a little dolly cart. Lower it down. Everything comes down at a safe speed. You just push this lever right here and comes with a slip resistant surface. Best part is he can use this thing as a little rolling adjustable workbench. Those guys that think they have everything, this is what they actually want. I'll drop you the orange link right there down below.</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">这个,是送给你家那个'什么都有了'的男人的圣诞礼物——vivo液压升降台。它能把东西直接抬升装进皮卡后斗,承重330磅,兄弟们。压几下,看,起来了,升得比车斗还高。轮子能锁能开,可以当小推车用。下降时速度安全可控,推一下这个杆就行。台面防滑。最妙的是他还能拿它当可移动的升降工作台。那些以为自己啥都有的男人——这才是他们真正想要的。橙色链接我放下面了。</div>
+   </div>
+   
+   <div class="pt">🛒 【HolidayHaul】VEVOR Manual Double Scissor Hydraulic...</div>
+ </td>
+ <td class="num">1.5M</td>
+ <td class="num">9K</td>
+ <td class="num" style="white-space:nowrap">12-07<br><span style="font-size:11px">投流 · 抄得动</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7716811121314909471.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@graceonbusiness/video/7716811121314909471" target="_blank">▶ 播放</a></td>
+ <td class="acc">graceonbusiness<br><span style="color:#999;font-size:11px">粉20K</span></td>
+ <td class="desccell">
+   <div class="cn">你家那位,过节还不知道送啥?送他这个——历史频道冷知识问答游戏</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-08发布 · 投流 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 直接点名'你不知道送啥',答案立刻递上</div>
+   <a class="trtoggle" data-vid="7716811121314909471" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7716811121314909471" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 guy in your life and you don't know what to get him for the holidays yet you need to get him this History Channel general trivia game and it works for literally everybody because it has history questions spanning thousands of years and across five different categories so we have science and technology people and events geography and landmarks and culture and sports and recreation now technically it's supposed to be played with 2+ players but I like to just test my knowledge myself so if they don't have a ton of people to play with it's perfectly fine and who doesn't love the History Channel so much fun so unique and pretty inexpensive if you wanna check it out I will drop the link down below</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">如果你家那位,过节你还不知道送啥——送他这个:历史频道冷知识问答游戏。它谁都适合玩,题目横跨几千年、五大类:科技、人物与事件、地理与地标、文化、体育与休闲。虽然规则上要两人以上玩,但我自己喜欢一个人考自己,所以他没啥玩伴也完全没问题。而且谁不爱历史频道呢?好玩、特别、还不贵。想看的话链接我放下面。</div>
+   </div>
+   
+   <div class="pt">🛒 </div>
+ </td>
+ <td class="num">1.5M</td>
+ <td class="num">4K</td>
+ <td class="num" style="white-space:nowrap">12-08<br><span style="font-size:11px">投流 · 抄得动</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7716525008545139982.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@tooltidylife/video/7716525008545139982" target="_blank">▶ 播放</a></td>
+ <td class="acc">tooltidylife<br><span style="color:#999;font-size:11px">粉33K</span></td>
+ <td class="desccell">
+   <div class="cn">你家有没有那种特别难买礼物的人?听我说说你为啥需要这个</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-07发布 · 投流 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 '难买的人'开场,家常聊天式,像闺蜜出主意</div>
+   <a class="trtoggle" data-vid="7716525008545139982" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7716525008545139982" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 alright do you have a man or somebody that's really hard to buy for in your life let me tell you why you need one of these so this is one I just ordered but we already have one and this is something I use all the time it is a Rubik's cube shaped 55 in 1 screwdriver it includes bits for phones tablets game consoles household appliances glasses cameras and everyday home repairs it also comes with pry tools small wrenches cutting tools nut drivers and a handle with a super strong magnet the handle can be extended shortened or configured into an L shape giving you better reach more control and extra torque no more digging through your entire toolbox just to find one tiny bit if your husband or dad is obsessed with little gadgets like this Christmas is just around the corner so grab one while it's on sale and surprise him with it</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">你家有没有那种特别难买礼物的男人?听我说说你为啥需要这个。这个是我刚下单的,但我们已经有一个了,我天天在用——魔方造型的55合一螺丝刀。批头覆盖手机、平板、游戏机、家电、眼镜、相机和日常家居维修,还带撬棒、小扳手、切刀、螺母套筒,手柄带强磁,能延长、能缩短、能拼成L型——够得更远、更好发力、扭矩更大。再也不用翻遍工具箱找一个小批头了。如果你老公或老爸就迷这种小工具——圣诞就在眼前,趁打折买一个,给他个惊喜。</div>
+   </div>
+   
+   <div class="pt">🛒 Christmas Gift | 55-In-1 Magnetic Screwdriver Set,...</div>
+ </td>
+ <td class="num">1.4M</td>
+ <td class="num">9K</td>
+ <td class="num" style="white-space:nowrap">12-07<br><span style="font-size:11px">投流 · 抄得动</span></td>
+</tr><tr><td colspan="7" class="patsep">
+<div class="patname">模板三:反向劝阻开头</div>
+<div class="patintro">开头不夸产品,先拦着你:'别给你妈买巧克力了'。先否定老套路,再亮出新答案——好奇心一下被勾起来。</div>
+</td></tr>
+<tr>
+ <td class="covercell"><img src="covers_order/7717531550396517645.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@a1motifs/video/7717531550396517645" target="_blank">▶ 播放</a></td>
+ <td class="acc">a1motifs<br><span style="color:#999;font-size:11px">粉155K</span></td>
+ <td class="desccell">
+   <div class="cn">求你了,圣诞别给你妈买这个——她不想要巧克力,也不想要又一个马克杯。这个才是她真正会喜欢的</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-10发布 · 投流</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 先打碎想当然的礼物,再捧出真答案。落差就是吸引力</div>
+   <a class="trtoggle" data-vid="7717531550396517645" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7717531550396517645" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 please don't get your mom this for Christmas she doesn't want chocolates and trust me she doesn't want another mug either but this is a gift for her that she'll actually want and will use this is the self care gift basket that comes with so many special items like this handmade crochet flower this massive metal tumbler this beautiful flower press card a lavender flavored bath bomb and some handmade soap these mindful affirmation cards that comes with the stand that she can leave on her desk this lavender scented candle that actually smells so good but the best part it comes with this massive warm fuzzy blanket and they also come in some other basket options each with their own unique items inside and because they're running their holiday sales right now I was able to snag some for my grandma and sister too but we are getting pretty close to Christmas so I'm not too sure if all the options are still available I'll tag it down below if you wanna check these out but if you still see that link I would not wait for these because they're gonna be gone soon</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">求你了,圣诞别给你妈买这个——她不想要巧克力,相信我,她也不想要又一个马克杯。但这个礼物她真的想要、真的会用:自我呵护礼盒,里面全是好东西——手工钩针花、超大金属保温杯、漂亮的押花卡片、薰衣草浴球、手工皂、带底座的正念卡(她可以摆在桌上)、超好闻的薰衣草蜡烛。但最棒的是:里面还有条超大超软的毛毯。还有几种别的礼盒搭配,各有各的物件。现在节日大促,我趁机给姥姥和妹妹也抢了。但离圣诞很近了,不确定款还全不全。链接我放下面——如果还看得到,别等了,很快就没了。</div>
+   </div>
+   
+   <div class="pt">🛒 MAYICIVO Christmas Gifts Birthday Gifts for Women...</div>
+ </td>
+ <td class="num">1.3M</td>
+ <td class="num">14K</td>
+ <td class="num" style="white-space:nowrap">12-10<br><span style="font-size:11px">投流</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7718280142316932366.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@themodernconvenience/video/7718280142316932366" target="_blank">▶ 播放</a></td>
+ <td class="acc">themodernconvenience<br><span style="color:#999;font-size:11px">粉120K</span></td>
+ <td class="desccell">
+   <div class="cn">你可以把其他玩具都退了——因为你儿子一看见这个,别的都完了(双头激光剑)</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-12发布 · 投流</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 狠话开场'全退掉',逼你看到底啥玩意这么狂</div>
+   <a class="trtoggle" data-vid="7718280142316932366" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7718280142316932366" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 May the force be with you. Yeah, you can return all those other toys because once your son sees this is over. It's a double edge spinning lightsaber, and I guarantee you it's cooler than anything scene in Star Wars. He can change their pattern to solid to choose his favorite color, and it makes cool sound effects when he swings it around. If your son wakes up to this on Christmas, he just might lose his mind. The only problem with these is that they've already sold out twice this season. So if you still see a link down below, I would not wait.</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">愿原力与你同在。真的,你可以把其他玩具都退了——因为你儿子一看见这个,别的全完了。双头旋转激光剑,我保证比星战里任何一把都酷。他能切换灯效模式、选自己喜欢的颜色,挥舞时还有音效。如果你儿子圣诞早上醒来看到这个,他能高兴疯。唯一的问题:这一季已经断货两次了。所以要是下面还有链接,别犹豫。</div>
+   </div>
+   
+   <div class="pt">🛒 Qawtor Light Up Sword, Retractable 24 Color LED Sw...</div>
+ </td>
+ <td class="num">212K</td>
+ <td class="num">7K</td>
+ <td class="num" style="white-space:nowrap">12-12<br><span style="font-size:11px">投流</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7717753429040401677.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@laurenruhlen/video/7717753429040401677" target="_blank">▶ 播放</a></td>
+ <td class="acc">laurenruhlen<br><span style="color:#999;font-size:11px">粉181K</span></td>
+ <td class="desccell">
+   <div class="cn">我嫁了个宅男,这是我往他圣诞袜里塞的东西——先声明:我不买那种两天就扔的垃圾</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-11发布 · 投流</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 先立'我很有品'的人设,观众想知道有品的人买啥</div>
+   <a class="trtoggle" data-vid="7717753429040401677" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7717753429040401677" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 I married a nerd and this is everything I'm putting in a stocking before you watch this disclaimer I don't do junkie stocking stuffers that are just gonna get thrown away in like a week I just don't do it so this is what I'm putting in a stocking the first thing my husband loses his keys all the time this is a key finder it attaches to find my iPhone or the Android version of that it'll show you on the app where your keys are plus it'll make a loud noise and ding so you can find it if it's like in the seat of his truck or something rechargeable and it comes with a charger it's going into stock next I got him one of these handheld retro gaming consoles it has over 15,000 retro games on it comes from Game Boy Nintendo DS PlayStation Mario Kart it's got Pokemon on here it's a big Pokemon guy save your progress and it's on sale for Christmas they have sold out I don't know if they're gonna restock sorry next I got him a phone case that charges the phone cause this phone's literally always dying and it's always dead and he's terrible about charging it super slim it's not bulky at all literally just press the button down here and it turns on and it'll start Magsafe charging his phone it's rechargeable and it's plus it's like solid good phone case too so this is for sure going into stocking then I got in this Doctor Squatch set you probably been seeing this all over TikTok they've sold a million of them it comes with full size products from the full size deodorant the bar of soap the Cologne you can pick your flavor they have been selling out I think they're just running out of the bag so if you want this I would get it soon cause they are going quick any other nerd recommendations for stockings let me know still gotta get a couple of other things this is what I've got so far</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">我嫁了个宅男,这是我往他圣诞袜里塞的东西。看之前先声明:我不买那种一周就扔的垃圾袜子礼物,从来不。所以我塞的是这些。第一件:我老公老丢钥匙——这是个找钥匙神器,挂上后连苹果或安卓的查找功能,地图上直接显示钥匙在哪,还能大声响铃——掉车座缝里也能找到。充电式,带充电器。下一件:掌上复古游戏机,内置15000多个复古游戏——GBA、NDS、PS1、马里奥赛车,还有宝可梦(他是个宝可梦迷),能存档,圣诞在打折,已经卖断过货,不知道会不会补。下一件:能给手机充电的手机壳——他手机永远没电,他又老忘充,这个超薄不笨重……</div>
+   </div>
+   
+   <div class="pt">🛒 WUDS R36S Retro Linux Handheld Video Game Console...</div>
+ </td>
+ <td class="num">1.9M</td>
+ <td class="num">24K</td>
+ <td class="num" style="white-space:nowrap">12-11<br><span style="font-size:11px">投流</span></td>
+</tr><tr><td colspan="7" class="patsep">
+<div class="patname">模板四:精准人群锁定</div>
+<div class="patintro">开头直接点名一个具体人群:'男孩他妈''给老公买礼物的'。被点到的人会停下来——这说的不就是我吗。</div>
+</td></tr>
+<tr>
+ <td class="covercell"><img src="covers_order/7716988567377022222.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@caitlynjones/video/7716988567377022222" target="_blank">▶ 播放</a></td>
+ <td class="acc">caitlynjones<br><span style="color:#999;font-size:11px">粉91K</span></td>
+ <td class="desccell">
+   <div class="cn">别给孩子的老师送 boring 的圣诞礼物了——买这个手拿包,我还往里头塞了一堆小东西</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-09发布 · 投流</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 锁定'老师'这个被忽视的人群,还教你加分(塞满小礼物)</div>
+   <a class="trtoggle" data-vid="7716988567377022222" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7716988567377022222" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 you don't wanna get your kids teacher a boring Christmas gift get them one of these Michael Kors wristlet pouches I stuff mine with a bunch of goodies cause you know what these teachers go through it with these kids and the least that they deserve is a really freaking good gift they did just restock these cause they've been sold out because that price is way too good if you wanna get your hands on one of these pouches and stuff them with whatever you want to I'm gonna link them down below before they're sold out again</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">别给孩子的老师送 boring 的圣诞礼物了——买这个MK手拿包。我那个塞满了各种小东西,因为你知道这些老师带娃多不容易,他们至少配得上一份真正的好礼物。这款刚补货——之前一直断货,因为这价格好得离谱。想入手的话,里面塞点啥随你,链接我放下面,趁没再断货。</div>
+   </div>
+   <div style="color:#0d8a5f;font-size:12px">💡 老师礼是细分金矿,竞争小</div>
+   <div class="pt">🛒 Jet Set Travel Small Wristlet</div>
+ </td>
+ <td class="num">1.5M</td>
+ <td class="num">25K</td>
+ <td class="num" style="white-space:nowrap">12-09<br><span style="font-size:11px">投流</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7717425144179805471.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@wealth.with.laura/video/7717425144179805471" target="_blank">▶ 播放</a></td>
+ <td class="acc">wealth.with.laura<br><span style="color:#999;font-size:11px">粉289K</span></td>
+ <td class="desccell">
+   <div class="cn">据说,这就是今年所有酷妈妈都在给青春期孩子买的东西</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-10发布 · 投流</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 '酷妈妈都在买'——跟风心理,谁都不想当落伍的妈</div>
+   <a class="trtoggle" data-vid="7717425144179805471" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7717425144179805471" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 So apparently this is what all the cool moms are getting their teenagers this Christmas. This starts playing the instant you put it on the speaker. It's easy to. There's no Bluetooth, no pairings. You just stick it on the speaker and it instantly starts playing. But the best part is you can charge your phone while you're listening to the music. So it's a speaker, charger, charger, and phone holder all in one. And honestly, this is the perfect gift for any teenager because they're gonna use this every single day. And they do come in a ton of different colors. But some of them have already sold out, and at that price with free shipping, I'm not sure how much longer these are gonna stay in stock. So if you do want a last minute practical gift that's affordable and they're gonna actually use, I'll do my best to link it down there. If you don't see the link though, I'm sorry, they already sold out.</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">据说,这就是今年所有酷妈妈都在给青春期孩子买的东西。往音箱上一放立刻出声——不用蓝牙、不用配对,贴上去就播。但最棒的是:听音乐的同时还能给手机充电。音箱+充电器+手机支架三合一。说真的,这是送给青春期孩子的完美礼物——他们天天都会用。颜色一大堆,但有些已经断货了。就这价格还包邮,不知道还能撑多久。想要个last-minute又实用、他们真会用的礼物,我尽量把链接放下面——要是看不见链接,抱歉,已经卖完了。</div>
+   </div>
+   
+   <div class="pt">🛒 [Christmas Gift]PUTARE Wireless Induction Audio Sp...</div>
+ </td>
+ <td class="num">473K</td>
+ <td class="num">10K</td>
+ <td class="num" style="white-space:nowrap">12-10<br><span style="font-size:11px">投流</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7716772973897714974.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@the.mrs.angela/video/7716772973897714974" target="_blank">▶ 播放</a></td>
+ <td class="acc">the.mrs.angela<br><span style="color:#999;font-size:11px">粉7K</span></td>
+ <td class="desccell">
+   <div class="cn">这是我们今年给老公们准备的礼物——车库专用壁挂吸尘器</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-08发布 · 投流 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 '给老公'锁定+实用主义,女人下单男人用</div>
+   <a class="trtoggle" data-vid="7716772973897714974" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7716772973897714974" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 This is the gift that we're getting our husband's this Christmas. This is a draft tools shop Vac. Has a 30 foot retractable hose with the remote handle. All of the accessories you can need that will hang on your wall. A dirt bin on the bottom with a wet filter. And the discount they have right now is insane. So if you guys wanna spoil your man this Christmas, I will have this one linked below.</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">这是我们今年给老公们准备的圣诞礼物——车库专用壁挂吸尘器。30英尺可伸缩软管,遥控器就在手柄上,所有配件都能挂上墙,底部带尘桶和湿滤。现在的折扣力度离谱。想在这个圣诞宠宠你家男人的,链接我放下面。</div>
+   </div>
+   
+   <div class="pt">🛒 </div>
+ </td>
+ <td class="num">393K</td>
+ <td class="num">4K</td>
+ <td class="num" style="white-space:nowrap">12-08<br><span style="font-size:11px">投流 · 抄得动</span></td>
+</tr><tr><td colspan="7" class="patsep">
+<div class="patname">模板五:对比/阶层小剧场</div>
+<div class="patintro">一人分饰几角或两边对比,把'随便买买的礼物'和'用心的礼物'演出差距。有剧情有笑点,刷到就走不动。</div>
+</td></tr>
+<tr>
+ <td class="covercell"><img src="covers_order/7717640271151779085.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@dreezykrustykrab/video/7717640271151779085" target="_blank">▶ 播放</a></td>
+ <td class="acc">dreezykrustykrab<br><span style="color:#999;font-size:11px">粉6K</span></td>
+ <td class="desccell">
+   <div class="cn">这是一级妈妈花1美元给儿子买的鼠标垫;这是100级妈妈花300美元买的</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-10发布 · 投流 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 等级对比游戏化,观众好奇满级妈妈买啥</div>
+   <a class="trtoggle" data-vid="7717640271151779085" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7717640271151779085" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 this is the one dollar mouse pad a level 1 mom gets her boy for Christmas this is the 300 dollar mouse pad a level 100 mom gets her boy for Christmas clearly the level 100 mom is gonna win Christmas you see the one dollar one soaks up every spill and all his sweat the 300 dollar one is completely waterproof water just beads up on it like one of those 300 dollar rain jackets so even if he spills his soda on it or gets it all sweaty he can just wipe it right off not only that the $300 one charges his phone and earbuds wirelessly and even props his phone up while it's charging and it's massive with customizable LED lights that make his whole gaming setup look so much cooler and the best part you're not paying $300 for it it's on a massive holiday haul deal right now and it's only a fraction of the price so if you've been thinking about upgrading your boys gaming setup I definitely check out the link below while the holiday deal is still on</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">这是一级妈妈花1美元给儿子买的圣诞鼠标垫;这是100级妈妈花300美元买的——明摆着100级妈妈赢下圣诞。你看1美元这个,饮料汗渍全吸进去;300美元这个完全防水,水珠像落在300刀的冲锋衣上一样滚来滚去——可乐洒了、汗流了,一擦就净。不止如此:300这个还能无线充电手机和耳机,充电时还能把手机立起来;超大尺寸,RGB灯效可调,整个电竞桌搭瞬间上档次。最妙的是:你不用花300——现在节日大促,零头都不到。想给儿子升级电竞桌的,趁活动还在,点下面链接。</div>
+   </div>
+   
+   <div class="pt">🛒 XXL Wireless Charging RGB Mouse Pad with Phone Sta...</div>
+ </td>
+ <td class="num">749K</td>
+ <td class="num">24K</td>
+ <td class="num" style="white-space:nowrap">12-10<br><span style="font-size:11px">投流 · 抄得动</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7718097041036971278.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@dealswithkeelz/video/7718097041036971278" target="_blank">▶ 播放</a></td>
+ <td class="acc">dealswithkeelz<br><span style="color:#999;font-size:11px">粉112K</span></td>
+ <td class="desccell">
+   <div class="cn">富家子、中产娃、穷孩子——谁拿到的圣诞礼物更好?</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-12发布 · 投流</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 三阶层连续剧式,悬念在'穷孩子反而赢',反转带货</div>
+   <a class="trtoggle" data-vid="7718097041036971278" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7718097041036971278" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 I'm a rich kid, I'm a middle class kid, and I'm a poor kid who got the better Christmas gift? Well my parents just got me the new fruit brand earbuds. They do have decent sound quality, but the bass sucks. Whenever I go to the gym or move around too much they just fall out. Yeah, my parents on the other hand got me the skull brand earbuds. They have crazy bass, but the sound quality isn't the best and they're kind of bulky and the case looks weird. Which is why my parents got me the viral mini earbuds. Hold up, I thought you were broke. Those things are like super expensive. Yeah, before they were, but since they just put them on a holiday sale right now, anyone can afford these. They go all the way into your ear, making the new sound technology sound absolutely insane. They don't fall out no matter what you do, they're fully waterproof, and since they design them with a bigger driver they have insane bass. The only problem is because of the sale they're almost all sold out. Some of the colors already gone. Look if they have some left you should see an orange cart somewhere down below. So if you still see it I would just hurry before they're all gone.</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">我是富家子,我是中产娃,我是穷孩子——谁拿到的圣诞礼物更好?我爸妈给我买了新款水果牌耳机,音质还行,但低音稀烂,健身或动作大点就掉。我爸妈给的是骷髅牌,低音炸裂但音质一般,又大又笨,充电盒还丑。所以我爸妈给我买了这个爆火的迷你耳机。——等等你不是穷吗?那玩意超贵的。——那是以前,现在它搞节日大促,谁都买得起。它全入耳,新声学技术听起来绝了,怎么折腾都不掉,全防水,驱动单元更大所以低音炸裂。唯一的问题:大促之下快卖光了,有些颜色已经没了。看看下面还有没有小黄车吧。</div>
+   </div>
+   
+   <div class="pt">🛒 MSHUKCOE Wireless Bluetooth Headphones，Tiny Size I...</div>
+ </td>
+ <td class="num">200K</td>
+ <td class="num">6K</td>
+ <td class="num" style="white-space:nowrap">12-12<br><span style="font-size:11px">投流</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7717873870971161870.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@thegentlemenspocket/video/7717873870971161870" target="_blank">▶ 播放</a></td>
+ <td class="acc">thegentlemenspocket<br><span style="color:#999;font-size:11px">粉59K</span></td>
+ <td class="desccell">
+   <div class="cn">——ready go!不行了我不干了——你戴这破手套还想过冬?</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-11发布 · 投流</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 两人短剧:一个被普通手套坑惨,另一个秀加热手套。冲突即看点</div>
+   <a class="trtoggle" data-vid="7717873870971161870" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7717873870971161870" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 Ready? Go! I can't do it anymore. Regular gloves? Did you even think about winter? Yeah, what are you thinking? Well it was all I had. Dude, just get out of here. Just go! Alright, fine. Alright, now that he's out of here. My gloves are the best cause they've got electronic heaters to keep my hands warm. Yeah and those heaters aren't working anymore cause you just got them absolutely soaked. My gloves are extremely water resistant. I mean you can just see the water falling all of the gloves. And they're double line and Thermal insulin so my hands are staying warm and dry all winter long. That's nice, but do your gloves have removable fingertips? You can still use your phone. No, because my fingertips and these gloves are actually touch screen so I don't need to take anything off to use my phone. Okay yours are clearly better, but at least I got the better deal because I paid like 30 bucks for these and I'm sure those are way more expensive. Oh no, these are definitely less expensive than those. And they're actually on sale right now, so the deal is even better than it normally is. I'll put a link in the bottom left of this video if you wanna pick some up, but I'd be quick because of that price. They are selling really fast and I did see they were getting low stock.</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">——预备,开始!——不行了我不干了!——普通手套?你到底想没想过冬天?——我只有这个啊。——行了,你走吧走吧!好,他走了。我的手套才是最棒的,带电加热,手一直暖和。——你那些加热片早就废了,因为你把手套全弄湿了。我的手套超级防水——你看水全从表面滑走了。双层加保温棉,整个冬天手都暖干。——不错嘛,但你的手套能露指尖用手机吗?——不用露,我这指尖本身就是触屏的,啥都不用摘就能玩手机。——好吧你的确实强,但至少我买得划算,我这花了30刀,你那个肯定更贵。——错,我这个比你那还便宜,而且现在还在打折,比平时更划算……</div>
+   </div>
+   <div style="color:#0d8a5f;font-size:12px">💡 这个拍法2个号在抄</div>
+   <div class="pt">🛒 Viyawise Unisex Winter Water-Resistant Thermal Fib...</div>
+ </td>
+ <td class="num">2.1M</td>
+ <td class="num">32K</td>
+ <td class="num" style="white-space:nowrap">12-11<br><span style="font-size:11px">投流</span></td>
+</tr><tr><td colspan="7" class="patsep">
+<div class="patname">模板六:画面想象钩子</div>
+<div class="patintro">开头直接往你脑子里塞画面:'想象一下,它在你的圣诞树下咆哮'。观众开始想象自己家,就赢了一半。</div>
+</td></tr>
+<tr>
+ <td class="covercell"><img src="covers_order/7717358640583216397.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@pegbrady/video/7717358640583216397" target="_blank">▶ 播放</a></td>
+ <td class="acc">pegbrady<br><span style="color:#999;font-size:11px">粉14K</span></td>
+ <td class="desccell">
+   <div class="cn">想象一下它在你家圣诞树下咆哮——喷着彩色烟雾,还会走路!今年圣诞,来点史前震撼</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-10发布 · 🏆自然流量 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 把产品放进'圣诞树下'这个每家都有的画面</div>
+   <a class="trtoggle" data-vid="7717358640583216397" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7717358640583216397" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 imagine this roaring under your Christmas tree he roars and breeds colorful mist and look he actually walks make Christmas prehistoric tap that cart</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">想象一下它在你家圣诞树下咆哮——它真的会吼,还会喷吐彩色烟雾。看,它还会走路!今年圣诞,来点史前震撼。点小黄车。</div>
+   </div>
+   <div style="color:#0d8a5f;font-size:12px">💡 🏆没花钱</div>
+   <div class="pt">🛒 Remote Control Dinosaur Toy for Boys Age 3-8, Real...</div>
+ </td>
+ <td class="num">331K</td>
+ <td class="num">11K</td>
+ <td class="num" style="white-space:nowrap">12-10<br><span style="font-size:11px">🏆自然流量 · 抄得动</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7717508035760966926.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@jenuinefinds/video/7717508035760966926" target="_blank">▶ 播放</a></td>
+ <td class="acc">jenuinefinds<br><span style="color:#999;font-size:11px">粉10K</span></td>
+ <td class="desccell">
+   <div class="cn">我外甥别想在我家玩GTA6——圣诞早上我们玩的是这种复古游戏机</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-10发布 · 投流 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 '圣诞早上'画面+怀旧情怀,还蹭了GTA6热度</div>
+   <a class="trtoggle" data-vid="7717508035760966926" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7717508035760966926" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 My nephews won't be playing GTA 6 in my house cause Christmas morning we're playing throwbacks like this. This and pretty much any game you can think of cause it's probably on here. This game stick has over 40,000 classics. It literally has all the best retro classics from back in the day. And when you're done playing, you just press these two buttons to save your game progress. They even give you two game controllers so you can play with your friends and family. This is honestly the perfect gift for the kids and us. And no Wi Fi and subscriptions. You just plug it into the TV. And these have been selling like crazy because they just went on sale. So if you wanna grab one before they sell out I'll drop the link for you down below.</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">我外甥别想在我家玩GTA6——因为圣诞早上,我们玩的是这种复古游戏。你能想到的游戏这上面基本都有:这个游戏棒内置4万多个经典,全是当年最好的 retro 游戏。玩完按两个键就能存档。还配两个手柄,可以和家人朋友一起玩。说真的,这是送孩子、也是送我们的完美礼物。不用WiFi不要订阅,插上电视就玩。刚上折扣,已经卖疯了——想趁没断货入手,链接在下面。</div>
+   </div>
+   
+   <div class="pt">🛒 TORYTALE Retro Game Stick Plug Play Wireless Video...</div>
+ </td>
+ <td class="num">1.1M</td>
+ <td class="num">5K</td>
+ <td class="num" style="white-space:nowrap">12-10<br><span style="font-size:11px">投流 · 抄得动</span></td>
+</tr><tr><td colspan="7" class="patsep">
+<div class="patname">模板七:「戒屏幕」角度</div>
+<div class="patintro">戳家长最大的愧疚:孩子刷屏太多。'让他们放下手机'是家长无法拒绝的购买理由——买的不是玩具,是心安理得。</div>
+</td></tr>
+<tr>
+ <td class="covercell"><img src="covers_order/7643649510329142558.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@user9920599226555/video/7643649510329142558" target="_blank">▶ 播放</a></td>
+ <td class="acc">user9920599226555<br><span style="color:#999;font-size:11px">粉6K</span></td>
+ <td class="desccell">
+   <div class="cn">每个来我家的娃都迷这个玩具迷得不行——这是让我家孩子彻底放下手机的完美办法</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅05-25发布 · 🏆自然流量 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 先给证据'每个娃都迷',再戳'戒屏幕'痛点</div>
+   <a class="trtoggle" data-vid="7643649510329142558" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7643649510329142558" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 Every kid who comes to my house is absolutely obsessed with this toy. It's the perfect way to get my kids completely off screens and phones. If you're struggling with the same problem, you need to try this. It's super easy to play with no complicated setup required. Just toss it gently and it flies right back to you automatically with cool lights and fun flying tricks. It also helps improve their focus and hand eye coordination. It's durable and drop resistant, especially designed for kids to play with. My kids beg to play with it every single day. This is a total game changer for keeping kids entertained. And right now there is an amazing deal. The link is below. And these are selling fast. Don't regret it when they're sold out!</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">每个来我家的娃都迷这个玩具迷得不行。这是让我家孩子彻底放下屏幕和手机的完美办法。如果你也在愁这个,一定要试试。玩起来超简单,不用复杂安装:轻轻一扔,它带着炫酷灯光和各种飞行花样,自己飞回你手里。还能练专注力和手眼协调。结实抗摔,专为儿童设计。我家娃天天嚷着要玩。这玩意彻底改变了我家娃的娱乐方式。现在优惠力度很大,链接在下面——卖得飞快,别等断货了后悔!</div>
+   </div>
+   <div style="color:#0d8a5f;font-size:12px">💡 🏆没花钱+总播330万</div>
+   <div class="pt">🛒 2026 Cosmic Flying Orb Hand Controlled Boomerang H...</div>
+ </td>
+ <td class="num">3.3M</td>
+ <td class="num">9K</td>
+ <td class="num" style="white-space:nowrap">05-25<br><span style="font-size:11px">🏆自然流量 · 抄得动</span></td>
+</tr><tr><td colspan="7" class="patsep">
+<div class="patname">模板八:圣诞袜/最后一分钟</div>
+<div class="patintro">专门收割两种人:不知道袜子里塞啥的,和拖到最后还没买的。临近圣诞,这批人越来越多、越来越急。</div>
+</td></tr>
+<tr>
+ <td class="covercell"><img src="covers_order/7717160698370968862.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@jenuinefinds/video/7717160698370968862" target="_blank">▶ 播放</a></td>
+ <td class="acc">jenuinefinds<br><span style="color:#999;font-size:11px">粉10K</span></td>
+ <td class="desccell">
+   <div class="cn">还在想圣诞礼物或袜子里塞啥?快看这些多可爱——Stanley迷你杯刚发售</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-09发布 · 投流 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 可爱+大牌迷你款+紧迫'刚发售'</div>
+   <a class="trtoggle" data-vid="7717160698370968862" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7717160698370968862" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 If you're still trying to figure out a cute Christmas gift or stocking stuffer, look how cute these are! Stanley just released their mini flose bottles and these have been selling like crazy. These are 7 ounces, so perfect for an iced coffee, a match, even your warm beverages! But as soon as I saw these I instantly thought of stocking stuffers. I grabbed a few lippies and these cute little Stanley charms. Threw a bow on and I think these are absolutely adorable! these were just released and they still have all the colors available if you want to grab it. I would get it fast. I'll drop the link in the orange shopping cart below.</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">还在想圣诞礼物或袜子塞啥?快看这些多可爱!Stanley刚发售迷你杯,已经卖疯了。7盎司,装冰咖啡、抹茶、热饮都刚好!但我一看到就想到圣诞袜——我抓了几支唇膏和这几个Stanley小挂饰,扎个蝴蝶结,可爱绝了!刚发售颜色还全,想要就快,链接在下面小黄车。</div>
+   </div>
+   
+   <div class="pt">🛒 The Flowstate&amp;trade; Mini Bottle | 7 OZ</div>
+ </td>
+ <td class="num">612K</td>
+ <td class="num">5K</td>
+ <td class="num" style="white-space:nowrap">12-09<br><span style="font-size:11px">投流 · 抄得动</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7716310725068721439.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@buildbasic/video/7716310725068721439" target="_blank">▶ 播放</a></td>
+ <td class="acc">buildbasic<br><span style="color:#999;font-size:11px">粉240K</span></td>
+ <td class="desccell">
+   <div class="cn">这主意太适合塞圣诞袜了——加热冰淇淋勺,冻再硬也能挖动</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-07发布 · 投流</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 怪东西+真痛点,好奇心驱动</div>
+   <a class="trtoggle" data-vid="7716310725068721439" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7716310725068721439" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 I love this idea as a stocking stuffer! This is a heated ice cream scoop, so no matter how freezer burn your ice cream is, you just touch this button and the scoop heats up. It glides through like butter. If you have anyone in your life that loves ice cream, this would be an amazing gift or stocking stuffer. Just make sure you get one from a reputable brand so it works properly. If you want to grab this exact one, I'll leave the link down below.</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">这主意太适合塞圣诞袜了!这是个加热冰淇淋勺——不管冰淇淋冻得多硬,按一下这个钮,勺子就加热,挖起来像切黄油。如果你家有人爱吃冰淇淋,这当礼物或袜子礼物都绝了。记得买靠谱牌子的,才能保证好用。想要同款的,链接我放下面。</div>
+   </div>
+   
+   <div class="pt">🛒 FrostJoy Modern Metal Electric Heated Ice Cream Sc...</div>
+ </td>
+ <td class="num">370K</td>
+ <td class="num">5K</td>
+ <td class="num" style="white-space:nowrap">12-07<br><span style="font-size:11px">投流</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7717308554243214606.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@infinixj1/video/7717308554243214606" target="_blank">▶ 播放</a></td>
+ <td class="acc">infinixj1<br><span style="color:#999;font-size:11px">粉7K</span></td>
+ <td class="desccell">
+   <div class="cn">这就是为什么我们总要等圣诞大促——本来愁今年礼物难买,结果找到了完美答案</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-09发布 · 投流 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 '等大促'教人精明消费,顺带制造紧迫</div>
+   <a class="trtoggle" data-vid="7717308554243214606" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7717308554243214606" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 This is why we always wait for the Christmas sale. At first I was like, that is so hard to shop for this year. But then I literally found the perfect gift. I got this viral blower for my dad and he's absolutely obsessed with it. And right now they're offering some huge discount coupons so you can get the exact same thing for way less. A few days ago, this tool was still 100 bucks and everyone thought it was too expensive. Yesterday, it dropped a 50 bucks. Good thing you didn't buy it then because now it's heavily discounted and comes with free shipping after you wash your truck. You should really stop using rags to dry your paint because that's how you end up with marks like this. All you gotta do is point it at the paint and pull the trigger. Oh, look at this. And it works great for blowing water out of those old gaps your towel can't reach. And this is the brand new 1,000 g version with an upgraded battery that lasts way longer than the old model. These are the hottest Christmas gifts last year and they're already selling like crazy. So if you wanna grab a set while they're on sale, I'll leave a link for it right here. But you gotta grab them before they sell out again. Again.</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">这就是为什么我们总要等圣诞大促。一开始我还愁今年礼物难买,结果真找到了完美答案:我给我爸买了这个爆火的吹水机,他爱不释手。现在有超大额优惠券,能便宜一大截。几天前这玩意还100刀,大家都嫌贵;昨天直接砍到50。幸好你当时没买——现在不但大折扣还包邮。洗完卡车,别再用抹布擦车漆了,水痕就是这么来的。用它,对着车漆一按就行——看!那些毛巾够不到的缝隙里的水,它也能吹出来。这是全新的1000g升级版,电池比老款耐用多了。这是去年最火的圣诞礼物,现在已经卖疯了——想趁打折入手……</div>
+   </div>
+   
+   <div class="pt">🛒 SEESE Cordless Leaf Blower, Turbo Jet Blower for Y...</div>
+ </td>
+ <td class="num">730K</td>
+ <td class="num">9K</td>
+ <td class="num" style="white-space:nowrap">12-09<br><span style="font-size:11px">投流 · 抄得动</span></td>
+</tr><tr><td colspan="7" class="patsep">
+<div class="patname">模板九:情感小剧场</div>
+<div class="patintro">用一个小故事或真实场景开场,礼物裹着情绪送出来。最难抄,但也最打动人。</div>
+</td></tr>
+<tr>
+ <td class="covercell"><img src="covers_order/7718106350563216670.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@mcmonaglle/video/7718106350563216670" target="_blank">▶ 播放</a></td>
+ <td class="acc">mcmonaglle<br><span style="color:#999;font-size:11px">粉9K</span></td>
+ <td class="desccell">
+   <div class="cn">我们单位有个特别聪明的Mike——我买了这块牌子送同事:'如果一开始没成功,就照Mike一开始说的做'</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-12发布 · 投流 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 办公室梗+真实同事关系,礼物带梗,笑点即卖点</div>
+   <a class="trtoggle" data-vid="7718106350563216670" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7718106350563216670" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 we work with a very very intelligent Mike so I got this sign for Christmas to give to one of my colleagues and it says and if at first you don't succeed try doing what Mike told you the first time because I practically quote that every day at work it's gonna be a great Christmas gift if you know Mike get him one of these</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">我们单位有个特别特别聪明的Mike。我买了这块牌子准备圣诞送同事,上面写:'如果一开始没成功,那就照Mike一开始说的做'——因为我在单位天天引用这句话。这会是个很棒的圣诞礼物。如果你也认识个Mike,给他来一块。</div>
+   </div>
+   
+   <div class="pt">🛒 Funny Mike Metal Sign 8x12 Inch, Vintage Rustic Wa...</div>
+ </td>
+ <td class="num">993K</td>
+ <td class="num">50K</td>
+ <td class="num" style="white-space:nowrap">12-12<br><span style="font-size:11px">投流 · 抄得动</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7717932688765668638.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@zoe232218/video/7717932688765668638" target="_blank">▶ 播放</a></td>
+ <td class="acc">zoe232218<br><span style="color:#999;font-size:11px">粉47K</span></td>
+ <td class="desccell">
+   <div class="cn">我女儿要是知道她能自己做捏捏乐,得高兴疯了——6个包子捏捏,24种颜色</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-11发布 · 🏆自然流量 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 妈妈视角陈述,真实家常,像朋友圈分享不像广告</div>
+   <a class="trtoggle" data-vid="7717932688765668638" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7717932688765668638" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 my daughter's gonna be so excited when I tell her she can make her own squishies you get six dumpling squishies in here 24 different colors so you've got clear ones glitter ones actual 12 glitters to add in as well and all the instructions I'll leave a link below</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">我女儿要是知道她能自己做捏捏乐,得高兴疯了。里面有6个包子捏捏、24种颜色——透明的、闪粉的都有,还配12瓶闪粉可以加,说明书也全。链接我放下面了。</div>
+   </div>
+   <div style="color:#0d8a5f;font-size:12px">💡 🏆没花钱</div>
+   <div class="pt">🛒 DIY Stress Ball Kit, includes 24 colors of clay, 1...</div>
+ </td>
+ <td class="num">930K</td>
+ <td class="num">31K</td>
+ <td class="num" style="white-space:nowrap">12-11<br><span style="font-size:11px">🏆自然流量 · 抄得动</span></td>
+</tr><tr><td colspan="7" class="patsep">
+<div class="patname">特别加餐:灯!你本行的送礼打法</div>
+<div class="patintro">重点看这几条——卖灯的怎么用送礼角度带货。同行是最好的老师。</div>
+</td></tr>
+<tr>
+ <td class="covercell"><img src="covers_order/7710665729300892942.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@univea47/video/7710665729300892942" target="_blank">▶ 播放</a></td>
+ <td class="acc">univea47<br><span style="color:#999;font-size:11px">粉566K</span></td>
+ <td class="desccell">
+   <div class="cn">我们不得不靠边停车——娃哭了40分钟,我崩溃了。然后我老公从妈咪包里掏出这只小手电,她按了一下……</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅11-22发布 · 🏆自然流量</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 故事开场:崩溃瞬间+救场神器。全程没提'买',但你已经想买了</div>
+   <a class="trtoggle" data-vid="7710665729300892942" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7710665729300892942" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 We had to pull over. 40 minutes of nonstop screaming, and I was done. Then my husband pulls this little flashlight out of the diaper bag. She clicks it on and just stops. And now she's out. I tried for an hour. He took 10 seconds.</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">我们不得不靠边停车。娃连续哭了40分钟,我崩溃了。然后我老公从妈咪包里掏出这只小手电。她按了一下——立马安静。现在她睡着了。我哄了一小时,他只用了10秒。</div>
+   </div>
+   <div style="color:#0d8a5f;font-size:12px">💡 🏆没花钱。全报告我最想让你看的一条——灯+送礼+故事三合一</div>
+   <div class="pt">🛒 GOFMOON Kids Projection Flashlight - Safe ABS Mate...</div>
+ </td>
+ <td class="num">218K</td>
+ <td class="num">280</td>
+ <td class="num" style="white-space:nowrap">11-22<br><span style="font-size:11px">🏆自然流量</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7703759636184173837.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@dooryak_deals/video/7703759636184173837" target="_blank">▶ 播放</a></td>
+ <td class="acc">dooryak_deals<br><span style="color:#999;font-size:11px">粉18K</span></td>
+ <td class="desccell">
+   <div class="cn">一支日常随身手电:薄、轻、比一盎司重一点、带磁吸、抗造……</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅11-03发布 · 🏆自然流量 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 硬核参数流,适合男性人群,不靠剧情靠干货</div>
+   <a class="trtoggle" data-vid="7703759636184173837" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7703759636184173837" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 an everyday carry flashlight that's slim lightweight weighs just a little more than an ounce so it's easy to carry durable has a magnetic base heavy duty clip for your gear or your hat when you want to go hands free USB rechargeable so you never have to buy batteries for it I'll demonstrate in the dark power it on and you can see how much light this little flashlight puts out and with a double tap I have a blinding strobe also has a flood lamp that's on low this here is on medium that there is on high the brightness of the sun and there's also a red and blue emergency flash flash sale free shipping 40,000 sold very well reviewed and with the War Son name on it you can't go wrong a leader in flashlight products at this price with the free shipping also makes a really great gift just use this link right here before the deal expires</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">一支日常随身手电:纤薄、轻、只比一盎司重一点,随身带着没负担。耐用,磁吸底座,结实的夹子——夹装备上、夹帽子上,想解放双手都行。USB充电,永远不用买电池。我在黑暗里演示:开机——看这么小的手电能出多少光;双击——爆闪,能晃瞎;还有泛光模式,这是低档、这是中档、这是高档——太阳般的亮度;还有红蓝应急闪。闪促包邮,已售4万,评价极好。Warsun这牌子手电里数得着,错不了。这价格还包邮,当礼物也特别好。用这链接,趁活动没结束。</div>
+   </div>
+   <div style="color:#0d8a5f;font-size:12px">💡 🏆没花钱</div>
+   <div class="pt">🛒 WARSUN T7 EDC Flashlight, Pocket LED Work Light wi...</div>
+ </td>
+ <td class="num">2.2M</td>
+ <td class="num">4K</td>
+ <td class="num" style="white-space:nowrap">11-03<br><span style="font-size:11px">🏆自然流量 · 抄得动</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7716506431389830414.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@hqucqun021/video/7716506431389830414" target="_blank">▶ 播放</a></td>
+ <td class="acc">hqucqun021<br><span style="color:#999;font-size:11px">粉4K</span></td>
+ <td class="desccell">
+   <div class="cn">(同模板一第一条)可弯折工作灯,'当爹的真正会用'</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅12-07发布 · 投流 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 公式流——送礼角度直接能套在你的灯上</div>
+   <a class="trtoggle" data-vid="7716506431389830414" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7716506431389830414" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 this is the kind of Christmas gift dads actually want and will use I got one for my dad and he absolutely loves it it's a bendable LED work light once you see it you'll understand how handy it is with a regular flashlight you're always trying to find the right angle or prop it up somewhere and even then you still might not be able to see what you're working on with this light bends into whatever shape you need and brightens the whole work area it's great for working on cars under sinks behind appliances or anywhere that's hard to see it's rechargeable really bright and the kind of gift that'll actually get used a lot so if you're still wondering what to get your dad for Christmas I think you found the answer I'll leave the link below</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">这是当爹的真正想要、并且真的会用的圣诞礼物。我给我爸买了一个,他爱死了。这是个可弯折LED工作灯——你一看就明白它多好用:用普通手电,你总得找角度、找地方架着,就算架好了,也可能还是看不清在修的零件。而这灯能弯成你需要的任何形状,把整个工作区照亮。修车时、水槽下、家电后面,任何难看清的地方都好使。充电式、超亮,是真正会被天天用的礼物。还在愁给老爸买啥的,答案就在这了。链接我放下面。</div>
+   </div>
+   
+   <div class="pt">🛒 【Christmas Gift】SEESE | 30&amp;quot; Portable Bendable...</div>
+ </td>
+ <td class="num">1.1M</td>
+ <td class="num">35K</td>
+ <td class="num" style="white-space:nowrap">12-07<br><span style="font-size:11px">投流 · 抄得动</span></td>
+</tr><tr>
+ <td class="covercell"><img src="covers_order/7699564131925495053.jpg" loading="lazy" onerror="this.style.display='none'"></td>
+ <td class="playcell"><a class="playbtn" href="https://www.tiktok.com/@colorful.autumm34/video/7699564131925495053" target="_blank">▶ 播放</a></td>
+ <td class="acc">colorful.autumm34<br><span style="color:#999;font-size:11px">粉10K</span></td>
+ <td class="desccell">
+   <div class="cn">(同模板二第一条)充电工作灯,'啥都有的爸爸'解法</div>
+   <div style="font-size:11px;color:#999;margin-top:2px">📅10-23发布 · 🏆自然流量 · 抄得动</div>
+   <div style="color:#666;font-size:12.5px;margin-top:3px">🎬 共鸣流——你家的灯也能当'难买的人的答案'</div>
+   <a class="trtoggle" data-vid="7699564131925495053" style="font-size:12px;color:#4a76c5;cursor:pointer">展开口播原文+翻译 ▾</a>
+   <div class="trfull" id="tr-7699564131925495053" style="display:none;margin-top:4px">
+     <div style="color:#888;font-size:12px">🎙 I never know what to buy my dad because it feels like every year he already has everything or does not want anything. But this is one of those gifts he has probably never seen and will actually use. Those old bulky flashlights are always falling over and leaving dark spots. But with this, you just stick it on and boom, the entire engine bay lights up so shadows have nowhere to hide. It delivers a powerful 3,000 lumens of brightness with a rechargeable 5,200 milliampere hours battery. Strong magnets and hooks are all built into this super practical design. And honestly, these things are going viral right now. Once the promotion ends, they're going to fly off the shelves. I'm telling you, if you still need a Christmas gift for your dad, this is it. I'll leave the link right here so get it before it sells out.</div>
+     <div style="color:#333;font-size:12.5px;margin-top:2px">我从来不知道给我爸买啥——每年他好像啥都有了,啥也不要。但这个礼物他八成没见过,而且真的会去用。那些老式笨手电总是倒,照出一片暗角。而这个,你往上一吸,'啪',整个发动机舱全亮了,阴影无处可藏。3000流明的强亮度,5200毫安充电电池,强磁和挂钩全都内置,设计超实用。说真的,这东西现在正爆火,促销一结束肯定被抢空。听我的,如果你爸的圣诞礼物还没着落,就是它。链接在这,趁没卖完快下手。</div>
+   </div>
+   
+   <div class="pt">🛒 TOOVI Rechargeable COB Work Light, USB-C Magnetic...</div>
+ </td>
+ <td class="num">4.1M</td>
+ <td class="num">13K</td>
+ <td class="num" style="white-space:nowrap">10-23<br><span style="font-size:11px">🏆自然流量 · 抄得动</span></td>
+</tr>
+</table>
+<div style="color:#aaa;font-size:12px;margin-top:20px;text-align:center">点菜首单 · 有想改的说一声</div>
+<script>
+document.querySelectorAll(".trtoggle").forEach(function(a){
+  a.addEventListener("click", function(){
+    var el = document.getElementById("tr-" + a.dataset.vid);
+    if (!el) return;
+    var open = el.style.display !== "none";
+    el.style.display = open ? "none" : "block";
+    a.textContent = open ? "展开口播原文+翻译 ▾" : "收起 ▴";
+  });
+});
+</script>
 </body></html>
